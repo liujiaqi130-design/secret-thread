@@ -1,6 +1,116 @@
+@font-face {
+    font-family: 'bloodcrow';
+    src: url('bloodcrow.ttf');
+}
 * {box-sizing: border-box; margin: 0: 0; padding: 0;}
 
 body{
     background: #070606;
     color:#f4f1f1
+    font-family: 'bloodcrow', sans-serif;
+}
+.title{
+    text-align: center;
+    letter-spacing: 0.4em;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #b02d2a;
+}
+
+.card-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minimal(220px, 1fr));
+    gap: 1.75rem;
+    max-width: 1000px;
+    width: 100%;
+}
+
+.card{
+    width: 100%;
+    aspect-ratio: 2/3;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36,1);
+}
+
+.card-front img{
+    position: absolute;
+    right: 10px;
+    top: 0;
+    height: 100%;
+    width: auto;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.card-num{
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.card-back{
+    transform: rotateY(180deg);
+    display: flex;
+    align-items: center;
+    justify-content: centerl
+    paddingL 2rem;
+    text-align: center;
+    background: radial-gradient(circle at center, #1b0708 0%, #060606 75%);
+}
+.card-lore{
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #f0eaea;
+}
+
+.secret-overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 0, 0, 0.96);
+    display: flex;
+    flex-direction: column;
+    align-items: centerl
+    gap: 1.2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+    z-index: 100;
+}
+
+.secret-overlay.show{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.secret-speaker{
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 0.25em;
+    font-size: 0.85rem;
+}
+
+secret-line{
+    font-size: clamp(1.4rem, 4vw, 2.6rem);
+    color: #b02d2a;
+    letter-spacing: 0.08em;
+    text-align: center;
+    padding: 0 1rem;
+    animation: flicker 3s infinite;
+}
+
+#secret-close{
+    margin-top: 1.5rem;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    padding: 0.5rem 1.4rem;
+}
+
+@keyframes flicker{
+    0%, 92%, 100% (opacity: 1)
+    94% {opacity: 0.35}
+    96% {opacity: 0.9;}
 }
