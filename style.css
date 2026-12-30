@@ -1,6 +1,6 @@
 @font-face {
-    font-family: 'bloodcrow';
-    src: url('bloodcrow.ttf');
+    font-family: "glitch";
+    src: url("assets/glitch.ttf");
 }
 @font-face {
   font-family: "cursivefont";
@@ -11,7 +11,7 @@
 body{
     background: #070606;
     color:#f4f1f1;
-    font-family: "cursive", sans-serif;
+    font-family: "glitch", sans-serif;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -55,6 +55,7 @@ body{
     backface-visibility: hidden;
     overflow: hidden;
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+    border-radius: 16px;
 }
 
 .card-face::after{
@@ -63,6 +64,7 @@ body{
     inset: 10px;
     border: 1px solid rgba(255,255,255,0.85);
     pointer-events: none;
+    border-radius: 16px;
 }
 .card-front img{
     position: absolute;
@@ -71,17 +73,19 @@ body{
     height: calc(100% - 22px);
     width: auto;
     max-width: calc(100% - 22px);
-    object-fit: cocontainver;
+    object-fit: contain;
     pointer-events: none;
 }
 
 .card-num{
     position: absolute;
+    font-family: "cursivefont", sans-serif;
     left: 22px;
     top: 22px;
     font-size: 0.8rem;
     letter-spacing: 0.2em;
     color: rgba(255, 255, 255, 0.65);
+    z-index: 2;
 }
 
 .card-back{
@@ -140,10 +144,11 @@ body{
     justify-content: center;
     gap: 4rem;
     max-width: 100%;
+    position: relative;z-index:1;
 }
 
 .title{
-    font-family: "bloodcrow", sans-serif;
+    font-family: "cursivefont", sans-serif;
     writing-mode: vertical-lr;
     text-orientation: mixed;
     transform: rotate(180deg);
@@ -152,6 +157,54 @@ body{
     color:#b02d2a;
     margin: 0;
     flex-shrink: 0;
+}
+
+.focus-backdrop{
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+    z-index: 50;
+}
+
+.focus-backdrop.show{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.focus-card{
+    width: min(340px, 85vw);
+    aspect-ratio: 2/3;
+    perspective: 1400px;
+    transform: scale(0.5);
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-backdrop.show .focus-card{
+    transform: scale(1);
+}
+
+.focus-card .card-inner{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.focus-card.flipped .card-inner{
+    transform: rotateY(180deg);
+}
+
+.focus-card .card-lore{
+    font-size: 1.15rem;
+    line-height:1.65;
 }
 
 .card:nth-child(2) {--y: -18px;animation-delay: -0.9s;}
@@ -172,6 +225,33 @@ body{
     padding: 0.5rem 1.4rem;
 }
 
+.bg-asset{
+position: fixed;
+pointer-events: none;
+z-index:0;
+}
+
+.bg-stain{
+    top: 240px;
+    right:1030px;
+    width:420px;
+    opacity: 0.35;
+}
+
+.bg-time{
+top: 160px;
+    right:140px;
+    width:380px;
+    opacity: 0.35;
+}
+
+.bg-more{
+top: 0px;
+    right:1130px;
+    width:320px;
+    opacity: 0.35;
+}
+
 @keyframes flicker{
     0%, 92%, 100% {opacity: 1}
     94% {opacity: 0.35}
@@ -184,5 +264,5 @@ body{
 
 @keyframes float {
     0%, 100% { transform: translateY(var(--y));}
-    50% { transform: translateY(calc(var(--y)-12px));}
+    50% { transform: translateY(calc(var(--y) - 12px));}
 }

@@ -3,20 +3,36 @@
 
     <head>
         <meta charset = "UTF-8"/>
-        <meta name="viewport" content="width=device-width,  initial-scale="1.0"/>
+        <meta name="viewport" content="width=device-width,  initial-scale=1.0"/>
         <title>Threads</title>
         <link rel="stylesheet" href="style.css"/>
     </head>
-    
     <body>
+        <img src="assets/time_.png" class="bg-asset bg-time" alt=""/>
+        <img src="assets/more.png" class="bg-asset bg-more" alt=""/>
+        <img src="assets/stain.png" class="bg-asset bg-stain" alt="" />
         <main class = "table">
             <h1 class = "title">THREADS</h1>
             <div class = "card-grid" id="card-grid"></div>
         </main>
 
+        <div class = "focus-backdrop" id = "focus-backdrop">
+            <div class="focus-card" id="focus-card">
+                <div class="card-inner">
+                    <div class="card-face card-front">
+                        <span class="card-num" id="focus-num"></span>
+                        <img src="assets/card.jpg" alt="Card cover"/>
+                    </div>
+                    <div class="card-face card-back">
+                        <p class="card-lore" id="focus-lore"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="secret-overlay" id = "secret-overlay">
-            <p class = "secret-line">« Tu ne devrais pas être ici. »</p>
-            <span class = "secret-speaker"> - Rei</span>
+            <p class = "secret-line">« Ce n’est pas le moment pour vous de savoir ça. »</p>
+            <span class = "secret-speaker"> - ??? </span>
             <button id= "secret-close">Return</button>
         </div>
 
